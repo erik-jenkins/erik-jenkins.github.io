@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+
 type Props = {
     title?: string;
 };
@@ -17,6 +19,15 @@ const { title = "Erik Jenkins" }: Props = Astro.props;
         <title>{title}</title>
     </head>
     <body>
-        <slot />
+        <div class="wrapper">
+            <slot />
+        </div>
     </body>
 </html>
+
+<style>
+    .wrapper {
+        max-width: 700px;
+        margin-inline: auto;
+    }
+</style>

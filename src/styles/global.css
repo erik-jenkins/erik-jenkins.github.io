@@ -1,0 +1,29 @@
+@layer tokens {
+    :root {
+        --font-heading: Verdana, Arial, Helvetica, sans-serif;
+        --font-body: Verdana, Arial, Helvetica, sans-serif;
+        --font-mono: "Lucida Console", Monaco, monospace;
+        --font-size: 14px;
+        --line-height: 1.45;
+    }
+}
+
+@layer base {
+    body {
+        font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+    }
+
+    pre,
+    code {
+        font-family: var(--font-mono);
+    }
+}
