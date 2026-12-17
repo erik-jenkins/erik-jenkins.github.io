@@ -1,7 +1,82 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const posts = Object.values(
+    import.meta.glob("./posts/*.md", { eager: true }),
+).sort((a: any, b: any) =>
+    b.frontmatter.publishedOn.localeCompare(a.frontmatter.publishedOn),
+);
 ---
 
 <BaseLayout activePage="posts">
-    <h1>Posts</h1>
+    <ul class="post-list">
+        {posts.map((post: any) => (
+            <li class="post-entry">
+                <div class="post-entry-head">
+                    <span class="post-date">
+                        {post.frontmatter.publishedOn.slice(0, 10)}
+                    </span>
+                    <a href={post.url} class="post-title">
+                        {post.frontmatter.title}
+                    </a>
+                    <ul class="post-tags">
+                        {post.frontmatter.tags?.map((tag: string) => (
+                            <li>[{tag}]</li>
+                        ))}
+                    </ul>
+                </div>
+                <p class="post-description">{post.frontmatter.description}</p>
+            </li>
+        ))}
+    </ul>
 </BaseLayout>
+
+<style>
+    .post-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .post-entry {
+        border-bottom: 1px solid var(--color-border);
+        padding-block-end: 1rem;
+        margin-block-end: 1rem;
+    }
+
+    .post-entry:last-child {
+        border-bottom: none;
+    }
+
+    .post-entry-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .post-date {
+        font-size: var(--text-sm);
+        color: var(--color-text-faint);
+    }
+
+    .post-title {
+        font-size: var(--text-xl);
+        font-family: var(--font-body);
+        font-weight: bold;
+    }
+
+    .post-tags {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        gap: 0.25rem;
+        font-size: var(--text-sm);
+        color: var(--color-text-faint);
+    }
+
+    .post-description {
+        margin: 0;
+        margin-block-start: 0.25rem;
+    }
+</style>
