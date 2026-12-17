@@ -1,15 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostList from "../components/PostList.astro";
+import TagSearch from "../components/TagSearch.astro";
 
 const posts = Object.values(
     import.meta.glob("./posts/*.md", { eager: true }),
 ).sort((a: any, b: any) =>
     b.frontmatter.publishedOn.localeCompare(a.frontmatter.publishedOn),
 );
+
+const tags = posts.map((post: any) => post.frontmatter.tags).flat();
+const uniqueTags = [...new Set(tags)].sort();
 ---
 
 <BaseLayout activePage="posts">
+    <TagSearch tags={uniqueTags} />
     <PostList {posts} />
 </BaseLayout>
 

@@ -62,13 +62,21 @@ const { title = "Erik Jenkins", activePage }: Props = Astro.props;
         max-width: 700px;
         margin-inline: auto;
         padding-block: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
     }
 
     .header {
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
         padding: 10px 14px;
-        margin-block-end: 1rem;
     }
 
     .site-title {

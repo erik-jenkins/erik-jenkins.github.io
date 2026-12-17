@@ -1,0 +1,64 @@
+---
+import Card from "./Card.astro";
+
+type Props = {
+    tags: string[];
+};
+
+const { tags }: Props = Astro.props;
+---
+
+<Card>
+    <div class="wrapper">
+        <div class="tag-list-wrapper">
+            <span>tags:</span>
+
+            <ul class="tag-list">
+                {tags.map((tag) => (
+                    <li>
+                        <a href={`/tags/${tag}/`}>[{tag}]</a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+
+        <form method="get" action="/" class="tag-filter-wrapper">
+            <input
+                type="text"
+                name="tag"
+                class="tag-filter-input"
+                placeholder="filter tags..."
+            />
+        </form>
+    </div>
+</Card>
+
+<style>
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .tag-list-wrapper {
+        display: flex;
+        align-items: baseline;
+        gap: 0.25rem;
+    }
+
+    .tag-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        gap: 0.25rem;
+        font-size: var(--text-sm);
+    }
+
+    .tag-filter-input {
+        border-radius: 0;
+        border: 1px solid var(--color-border);
+        padding: 0.25rem 0.5rem;
+        width: 100%;
+    }
+</style>
