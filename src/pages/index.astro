@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PostList from "../components/PostList.astro";
 
 const posts = Object.values(
     import.meta.glob("./posts/*.md", { eager: true }),
@@ -9,26 +10,7 @@ const posts = Object.values(
 ---
 
 <BaseLayout activePage="posts">
-    <ul class="post-list">
-        {posts.map((post: any) => (
-            <li class="post-entry">
-                <div class="post-entry-head">
-                    <span class="post-date">
-                        {post.frontmatter.publishedOn.slice(0, 10)}
-                    </span>
-                    <a href={post.url} class="post-title">
-                        {post.frontmatter.title}
-                    </a>
-                    <ul class="post-tags">
-                        {post.frontmatter.tags?.map((tag: string) => (
-                            <li>[{tag}]</li>
-                        ))}
-                    </ul>
-                </div>
-                <p class="post-description">{post.frontmatter.description}</p>
-            </li>
-        ))}
-    </ul>
+    <PostList {posts} />
 </BaseLayout>
 
 <style>
