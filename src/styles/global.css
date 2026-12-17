@@ -3,12 +3,33 @@
         --font-heading: Verdana, Arial, Helvetica, sans-serif;
         --font-body: Verdana, Arial, Helvetica, sans-serif;
         --font-mono: "Lucida Console", Monaco, monospace;
-        --font-size: 14px;
-        --line-height: 1.45;
+
+        --text-xs: 0.75rem;
+        --text-sm: 0.875rem;
+        --text-base: 1rem;
+        --text-lg: 1.125rem;
+        --text-xl: 1.25rem;
+        --text-2xl: 1.5rem;
+        --text-3xl: 1.875rem;
+        --text-4xl: 2.25rem;
+
+        --color-surface: #f4f4f4;
+        --color-border: #cccccc;
+        --color-border-light: #dddddd;
+        --color-text-muted: #555555;
+        --color-text-faint: #888888;
+        --color-link: #0000ee;
+        --color-link-text: #ffffff;
+        --color-link-active: #000000;
     }
 }
 
 @layer base {
+    :root {
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
     body {
         font-family: var(--font-body);
     }
@@ -25,5 +46,23 @@
     pre,
     code {
         font-family: var(--font-mono);
+    }
+
+    a {
+        font-family: var(--font-mono);
+        color: var(--color-link);
+
+        &:hover {
+            background-color: var(--color-link);
+            color: var(--color-link-text);
+            text-decoration: none;
+        }
+
+        &.active {
+            color: var(--color-link-active);
+            font-weight: bold;
+            text-decoration: none;
+            pointer-events: none;
+        }
     }
 }
