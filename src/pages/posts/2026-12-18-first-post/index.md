@@ -11,3 +11,7 @@ BRB, trying to think of something to write...
 In the meantime, here's a photo of Murph.
 
 ![Murph](./murph.jpg)
+
+And here's a test diagram:
+
+![Test diagram](./diagram.svg)

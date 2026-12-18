@@ -1,9 +1,11 @@
 export function getAllPosts() {
     const posts = Object.values(
         import.meta.glob("../pages/posts/**/*.md", { eager: true }),
-    ).sort((a: any, b: any) =>
-        b.frontmatter.publishedOn.localeCompare(a.frontmatter.publishedOn),
-    );
+    )
+        .filter((post: any) => post.frontmatter.publishedOn != null)
+        .sort((a: any, b: any) =>
+            b.frontmatter.publishedOn.localeCompare(a.frontmatter.publishedOn),
+        );
 
     return posts;
 }
