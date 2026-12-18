@@ -15,7 +15,7 @@ const { frontmatter } = Astro.props;
 
     <Card>
         <div class="meta">
-            <span>date: {frontmatter.publishedOn.slice(0, 10)}</span>
+            <span>date: {frontmatter.publishedOn?.slice(0, 10) ?? "draft"}</span>
             <span class="sep">|</span>
             <div class="tags">
                 <TagsList tags={frontmatter.tags} />
