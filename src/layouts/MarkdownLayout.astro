@@ -59,4 +59,9 @@ const { frontmatter } = Astro.props;
     .content > :global(h2) {
         border-bottom: 1px solid var(--color-border);
     }
+
+    :global(.content img) {
+        max-width: 100%;
+        height: auto;
+    }
 </style>
