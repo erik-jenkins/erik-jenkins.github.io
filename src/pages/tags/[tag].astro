@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import Card from "../../components/Card.astro";
+import PostList from "../../components/PostList.astro";
+import TagsList from "../../components/TagsList.astro";
+
+import { getAllPosts, getPostsWithTag } from "../../helpers/posts";
+import { getUniqueTagsForPosts } from "../../helpers/tags";
+
+export function getStaticPaths() {
+    const posts = getAllPosts();
+    const tags = getUniqueTagsForPosts(posts);
+
+    return tags.map((tag: string) => {
+        return {
+            params: { tag },
+            props: { posts },
+        };
+    });
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+
+const tags = getUniqueTagsForPosts(posts);
+const filteredPosts = getPostsWithTag(posts, tag);
+---
+
+<BaseLayout activePage="posts">
+    <Card>
+        <TagsList {tags} selectedTag={tag} />
+    </Card>
+
+    <h2 class="title">
+        Posts tagged with <code>{tag}</code>
+    </h2>
+
+    <div>
+        <a href="/">&larr; back to all posts</a>
+    </div>
+
+    <PostList posts={filteredPosts} />
+</BaseLayout>
+
+<style>
+    .title {
+        margin: 0;
+    }
+</style>

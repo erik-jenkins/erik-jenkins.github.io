@@ -29,29 +29,6 @@ const { title = "Erik Jenkins", activePage }: Props = Astro.props;
                 <div class="site-subtitle">
                     A boring site about nothing in particular
                 </div>
-
-                <nav id="site-nav" class="site-nav">
-                    <a
-                        href="/"
-                        class:list={[{ active: activePage === "posts" }]}
-                    >
-                        posts
-                    </a>
-                    <span class="sep">|</span>
-                    <a
-                        href="/projects"
-                        class:list={[{ active: activePage === "projects" }]}
-                    >
-                        projects
-                    </a>
-                    <span class="sep">|</span>
-                    <a
-                        href="/about"
-                        class:list={[{ active: activePage === "about" }]}
-                    >
-                        about
-                    </a>
-                </nav>
             </header>
 
             <main>
@@ -98,14 +75,5 @@ const { title = "Erik Jenkins", activePage }: Props = Astro.props;
     .site-subtitle {
         font-size: var(--text-sm);
         color: var(--color-text-muted);
-    }
-
-    .site-nav {
-        border-top: 1px solid var(--color-border-light);
-        padding-block-start: 0.5rem;
-        margin-block-start: 0.5rem;
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
     }
 </style>
