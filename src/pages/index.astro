@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostList from "../components/PostList.astro";
-import TagSearch from "../components/TagSearch.astro";
+import TagSearch from "../components/TagsList.astro";
+import Card from "../components/Card.astro";
 
 const posts = Object.values(
     import.meta.glob("./posts/*.md", { eager: true }),
@@ -14,8 +15,11 @@ const uniqueTags = [...new Set(tags)].sort();
 ---
 
 <BaseLayout activePage="posts">
-    <TagSearch tags={uniqueTags} />
     <PostList {posts} />
+
+    <Card>
+        <TagSearch tags={uniqueTags} />
+    </Card>
 </BaseLayout>
 
 <style>

@@ -23,8 +23,12 @@ const { title = "Erik Jenkins", activePage }: Props = Astro.props;
     <body>
         <div class="wrapper">
             <header class="header">
-                <div class="site-title">erik's website</div>
-                <div class="site-subtitle">A boring site about nothing</div>
+                <a href="/" class="site-title">
+                    erik's website
+                </a>
+                <div class="site-subtitle">
+                    A boring site about nothing in particular
+                </div>
 
                 <nav id="site-nav" class="site-nav">
                     <a
@@ -80,8 +84,15 @@ const { title = "Erik Jenkins", activePage }: Props = Astro.props;
     }
 
     .site-title {
+        font-family: var(--font-heading);
         font-size: var(--text-xl);
         font-weight: bold;
+        text-decoration: none;
+        color: var(--color-link-active);
+
+        &:hover {
+            color: var(--color-link-text);
+        }
     }
 
     .site-subtitle {
@@ -96,10 +107,5 @@ const { title = "Erik Jenkins", activePage }: Props = Astro.props;
         display: flex;
         align-items: center;
         gap: 1.5rem;
-    }
-
-    .sep {
-        font-size: var(--text-xs);
-        color: var(--color-text-muted);
     }
 </style>

@@ -1,0 +1,62 @@
+---
+import Card from "../components/Card.astro";
+import TagsList from "../components/TagsList.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout>
+    <h1 class="title">{frontmatter.title}</h1>
+
+    <div>
+        <a href="/">&larr; back to index</a>
+    </div>
+
+    <Card>
+        <div class="meta">
+            <span>date: {frontmatter.publishedOn.slice(0, 10)}</span>
+            <span class="sep">|</span>
+            <div class="tags">
+                <TagsList tags={frontmatter.tags} />
+            </div>
+        </div>
+    </Card>
+
+    <div class="content">
+        <slot />
+    </div>
+</BaseLayout>
+
+<style>
+    .title {
+        margin: 0;
+    }
+
+    .meta {
+        display: flex;
+        align-items: center;
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        gap: 1.5rem;
+    }
+
+    .tags {
+        display: flex;
+    }
+
+    .tags-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+    }
+
+    .content > :global(*:first-child) {
+        margin-block-start: 0;
+    }
+
+    .content > :global(h2) {
+        border-bottom: 1px solid var(--color-border);
+    }
+</style>
